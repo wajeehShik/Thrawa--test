@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثروة - لوحة تحكم الإدارة المطورة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8faf9; }
+        
+        /* تحسين القائمة الجانبية بدرجات أخضر فاتحة ومنعشة */
+        .sidebar-item {
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            font-weight: 500;
+            color: #64748b; /* لون نص رمادي هادئ */
+        }
+        .sidebar-item:hover {
+            background-color: #f0fdf4; /* خلفية خضراء باهتة جداً */
+            color: #22c55e; /* أخضر فاتح عند التمرير */
+        }
+        .sidebar-item.active {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%); /* تدرج أخضر فاتح ومشرق */
+            color: white;
+            box-shadow: 0 4px 15px rgba(74, 222, 128, 0.25);
+        }
+        
+        .card { box-shadow: 0 4px 20px rgba(0,0,0,0.03); border-radius: 16px; background: white; border: 1px solid #f0fdf4; }
+        
+        .stat-icon { opacity: 0.1; font-size: 3rem; position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); }
+
+        .badge-notify {
+            background: #ff5f5f; color: white; font-size: 0.65rem; min-width: 18px; height: 18px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            position: absolute; top: -5px; left: -5px; font-weight: 700;
+        }
+    </style>
+</head>
+
+<body class="text-slate-800">
+
+<div class="flex h-screen overflow-hidden">
+
+      <aside class="w-64 bg-white border-l border-emerald-50 flex flex-col p-4 shadow-sm z-50">
+        <div class="mb-8 px-2 flex items-center gap-3">
+            <div class="w-10 h-10 bg-green-400 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-sm">ث</div>
+            <h1 class="text-xl font-extrabold bg-gradient-to-l from-green-600 to-green-400 bg-clip-text text-transparent">ثروة Admin</h1>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a href="#" class="sidebar-item ">
+                <i class="fas fa-chart-pie w-5 text-center"></i>
+                <span>لوحة التحكم</span>
+            </a>
+            <a href="admin.html" class="sidebar-item ">
+                <i class="fas fa-users w-5 text-center"></i>
+                <span>المشرفين</span>
+            </a>
+            <a href="user.html" class="sidebar-item active">
+                <i class="fas fa-users w-5 text-center"></i>
+                <span>المستخدمين</span>
+            </a>
+            <a href="#" class="sidebar-item">
+                <i class="fas fa-money-bill-wave w-5 text-center"></i>
+                <span>العمليات</span>
+            </a>
+            <a href="#" class="sidebar-item">
+                <i class="fas fa-bell w-5 text-center"></i>
+                <span>التنبيهات</span>
+            </a>
+            <a href="#" class="sidebar-item">
+                <i class="fas fa-cog w-5 text-center"></i>
+                <span>الإعدادات</span>
+            </a>
+            <a href="login.html" class="sidebar-item">
+                <i class="fas fa-sign-out-alt w-5 text-center"></i>
+                <span>تسجيل خروج</span>
+            </a>
+        </nav>
+
+        <div class="pt-4 border-t border-gray-50 text-center text-[10px] text-gray-300">
+            نسخة مطورة 2024
+        </div>
+    </aside>
+<!-- المحتوى الرئيسي -->
+    <main class="flex-1 flex flex-col overflow-y-auto bg-slate-50">
+        
+        <!-- الهيدر العلوي -->
+        <header class="h-16 bg-white border-b border-emerald-50 flex items-center justify-between px-8 sticky top-0 z-40">
+            <div class="relative w-96">
+                <input type="text" placeholder="بحث عن مستخدم..." class="w-full bg-slate-100 border-none rounded-lg py-2 pr-10 pl-4 focus:ring-2 focus:ring-green-400 text-sm outline-none transition-all">
+                <i class="fas fa-search absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button class="relative text-slate-400 hover:text-green-500 transition-colors">
+                    <i class="fas fa-bell text-xl"></i>
+                    <span class="badge-notify">3</span>
+                </button>
+                <div class="h-8 w-[1px] bg-slate-100 mx-2"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-left leading-none">
+                        <p class="text-sm font-bold block">أحمد المدير</p>
+                        <span class="text-[10px] text-slate-400">مسؤول النظام</span>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=4ade80&color=fff" class="w-10 h-10 rounded-full border-2 border-green-100" alt="avatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- محتوى الصفحة -->
+        <div class="p-8">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-800">إدارة المستخدمين</h2>
+                    <p class="text-slate-500 text-sm mt-1">تحكم في صلاحيات وحسابات أعضاء منصة ثروة</p>
+                </div>
+     
+            </div>
+
+            <!-- بطاقات الإحصائيات المختصرة -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="card p-6 relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <p class="text-slate-500 text-sm font-bold">إجمالي المستخدمين</p>
+                        <h3 class="text-2xl font-black mt-1">1,284</h3>
+                        <span class="text-green-500 text-xs font-bold"><i class="fas fa-arrow-up"></i> 12% هذا الشهر</span>
+                    </div>
+                    <i class="fas fa-users stat-icon text-green-500"></i>
+                </div>
+                <div class="card p-6 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <p class="text-slate-500 text-sm font-bold">المستخدمين النشطين</p>
+                        <h3 class="text-2xl font-black mt-1">856</h3>
+                        <span class="text-blue-500 text-xs font-bold">متصل الآن: 42</span>
+                    </div>
+                    <i class="fas fa-user-check stat-icon text-blue-500"></i>
+                </div>
+                <div class="card p-6 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <p class="text-slate-500 text-sm font-bold">طلبات الاشتراك</p>
+                        <h3 class="text-2xl font-black mt-1">15</h3>
+                        <span class="text-orange-500 text-xs font-bold">تحتاج مراجعة</span>
+                    </div>
+                    <i class="fas fa-clock stat-icon text-orange-500"></i>
+                </div>
+                <div class="card p-6 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <p class="text-slate-500 text-sm font-bold">الحسابات المحظورة</p>
+                        <h3 class="text-2xl font-black mt-1">3</h3>
+                        <span class="text-red-500 text-xs font-bold">مخالفة السياسات</span>
+                    </div>
+                    <i class="fas fa-user-slash stat-icon text-red-500"></i>
+                </div>
+            </div>
+
+            <!-- جدول المستخدمين -->
+            <div class="card overflow-hidden">
+                <div class="p-6 border-b border-slate-50 flex justify-between items-center bg-white">
+                    <h3 class="font-bold text-slate-700">قائمة الأعضاء</h3>
+                    <div class="flex gap-2">
+                        <button class="px-4 py-2 text-xs font-bold border border-slate-200 rounded-lg hover:bg-slate-50 transition-all text-slate-600">تصدير CSV</button>
+                        <button class="px-4 py-2 text-xs font-bold border border-slate-200 rounded-lg hover:bg-slate-50 transition-all text-slate-600">تصفية متقدمة</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50/50 text-slate-400 text-[13px] uppercase font-bold">
+                                <th class="p-4 border-b border-slate-50">المستخدم</th>
+                                <th class="p-4 border-b border-slate-50">الحالة</th>
+                                <th class="p-4 border-b border-slate-50">تاريخ الانضمام</th>
+                                <th class="p-4 border-b border-slate-50">الرصيد</th>
+                                <th class="p-4 border-b border-slate-50 text-center">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-50">
+                            <!-- مستخدم 1 -->
+                            <tr class="hover:bg-slate-50/80 transition-colors group">
+                                <td class="p-4">
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://ui-avatars.com/api/?name=Sami&background=e2e8f0" class="w-10 h-10 rounded-xl" alt="">
+                                        <div>
+                                            <p class="font-bold text-sm text-slate-700">سامي القحطاني</p>
+                                            <p class="text-xs text-slate-400 italic">sami@example.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full bg-green-100 text-green-600 text-[11px] font-bold">نشط</span>
+                                </td>
+                                <td class="p-4 text-sm text-slate-500 font-medium">12 مايو 2024</td>
+                                <td class="p-4 text-sm font-bold text-slate-700">4,500 ر.س</td>
+                                <td class="p-4">
+                                    <div class="flex justify-center gap-2">
+                                        <button title="تعديل" class="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition-all"><i class="fas fa-edit text-xs"></i></button>
+                                        <button title="تجميد" class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 hover:bg-orange-500 hover:text-white transition-all"><i class="fas fa-ban text-xs"></i></button>
+                                        <button title="حذف" class="w-8 h-8 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all"><i class="fas fa-trash text-xs"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- مستخدم 2 -->
+                            <tr class="hover:bg-slate-50/80 transition-colors group">
+                                <td class="p-4">
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://ui-avatars.com/api/?name=Sara&background=fdf2f8&color=db2777" class="w-10 h-10 rounded-xl" alt="">
+                                        <div>
+                                            <p class="font-bold text-sm text-slate-700">سارة الأحمد</p>
+                                            <p class="text-xs text-slate-400 italic">sara@example.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] font-bold">غير نشط</span>
+                                </td>
+                                <td class="p-4 text-sm text-slate-500 font-medium">05 يونيو 2024</td>
+                                <td class="p-4 text-sm font-bold text-slate-700">1,200 ر.س</td>
+                                <td class="p-4">
+                                    <div class="flex justify-center gap-2">
+                                        <button class="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition-all"><i class="fas fa-edit text-xs"></i></button>
+                                        <button class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 hover:bg-orange-500 hover:text-white transition-all"><i class="fas fa-ban text-xs"></i></button>
+                                        <button class="w-8 h-8 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all"><i class="fas fa-trash text-xs"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination -->
+                <div class="p-4 bg-white border-t border-slate-50 flex justify-between items-center">
+                    <p class="text-xs text-slate-400 font-bold">عرض 1-10 من أصل 1,284 مستخدم</p>
+                    <div class="flex gap-1">
+                        <button class="w-8 h-8 flex items-center justify-center rounded border border-slate-100 text-slate-400 hover:bg-green-500 hover:text-white transition-all"><i class="fas fa-chevron-right text-[10px]"></i></button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded bg-green-500 text-white text-xs font-bold shadow-sm">1</button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded border border-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-50">2</button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded border border-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-50">3</button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded border border-slate-100 text-slate-400 hover:bg-green-500 hover:text-white transition-all"><i class="fas fa-chevron-left text-[10px]"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
