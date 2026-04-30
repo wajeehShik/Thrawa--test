@@ -35,7 +35,7 @@ A complete system designed to deliver a seamless financial experience.
 ## ✨ Features
 
 ### 💸 Expense Tracking
-- Track daily spending بسهولة  
+- Track daily spending easy  
 - Categorize (Needs / Wants)  
 - Clear financial insights  
 
